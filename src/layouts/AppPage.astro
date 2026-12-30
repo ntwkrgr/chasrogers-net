@@ -18,7 +18,7 @@ interface Props {
   supportUrl: string;
   privacyUrl: string;
   /** Any CSS colors. `band` fills the top area, and `ink` is the main text. */
-  colors: { band: string; onBand: string; ink: string; focus: string };
+  colors: { band: string; onBand: string; ink: string };
   /** `icon` is the inside of a 24x24 Tabler outline icon. */
   features: { icon: string; title: string; text: string }[];
 }
@@ -44,7 +44,6 @@ const price = store?.price ?? app.fallback.price;
       "--band": app.colors.band,
       "--on-band": app.colors.onBand,
       "--ink": app.colors.ink,
-      "--focus": app.colors.focus,
     }}
   >
     <!-- Colored top area; each app can draw its own art in it -->
@@ -111,7 +110,7 @@ const price = store?.price ?? app.fallback.price;
     color: inherit;
   }
   a:focus-visible {
-    outline: 3px solid var(--focus);
+    outline: 3px solid var(--on-band);
     outline-offset: 4px;
     border-radius: 6px;
   }
@@ -249,6 +248,13 @@ const price = store?.price ?? app.fallback.price;
     padding: 28px 0 44px;
     border-top: 1px solid #dfe5e3;
     font-size: 16px;
+  }
+
+  /* Makes room for a two-line title */
+  @media (max-width: 1010px) {
+    .info {
+      padding-top: 0;
+    }
   }
 
   /* One centered column on tablets and phones */

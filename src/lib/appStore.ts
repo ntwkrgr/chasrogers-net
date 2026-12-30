@@ -1,3 +1,4 @@
+/** The App Store details an app page shows. */
 export interface AppStoreInfo {
   price: string;
   icon: string;

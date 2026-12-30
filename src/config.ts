@@ -1,3 +1,4 @@
+/** The profile page's content. Empty sections and unset links are hidden. */
 interface SiteConfig {
   name: string;
   title: string;
