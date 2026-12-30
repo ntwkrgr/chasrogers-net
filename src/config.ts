@@ -9,7 +9,7 @@ interface SiteConfig {
   skills: string[];
   projects: { name: string; description: string; link?: string; skills?: string[] }[];
   experience: { company: string; title: string; dateRange: string; bullets?: string[] }[];
-  education: { school: string; degree: string; dateRange: string; achievements: string[] }[];
+  education: { school: string; degree: string; dateRange?: string; achievements?: string[] }[];
 }
 
 export const siteConfig: SiteConfig = {
@@ -40,5 +40,15 @@ By night (or weekend)... I'm a former baseball player and current baseball afici
     { company: "Education Service Center Region 15", title: "Database & Network Administrator", dateRange: "2013 - 2019" },
     { company: "Angelo State University", title: "IT Service Center Technician", dateRange: "2010 - 2013" },
   ],
-  education: [],
+  education: [
+    {
+      school: "Angelo State University",
+      degree: "Master of Science, Computer Science",
+      achievements: [
+        "GPA: 4.0",
+        "Thesis: 802.11ax Spatial Reuse Mechanisms in University Residence Hall Wireless Networks",
+      ],
+    },
+    { school: "Angelo State University", degree: "Bachelor of Science, Computer Science, Geology" },
+  ],
 };
