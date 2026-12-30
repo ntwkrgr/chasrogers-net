@@ -1,0 +1,82 @@
+---
+import AppPage from "../layouts/AppPage.astro";
+import icon from "../assets/apps/coregulation-journal-icon.jpg";
+import screenshot from "../assets/apps/coregulation-journal-screen.png";
+
+const support = "https://github.com/ntwkrgr/coregulation-journal-support";
+---
+
+<AppPage
+  name="Coregulation Journal"
+  tagline="Big feelings? Jot them down."
+  description="A private iPhone journal for logging a child's hard moments, and your own, and spotting the patterns."
+  appStoreId="6762869597"
+  fallback={{ price: "Free", icon }}
+  screenshot={{ src: screenshot, alt: "The History page: a calendar with each day colored by how it went" }}
+  supportUrl={support}
+  privacyUrl={`${support}/blob/main/PRIVACY.md`}
+  colors={{ band: "#2D6E6E", onBand: "#F8F0E2", ink: "#11302F", focus: "#F08A66" }}
+  features={[
+    {
+      icon: '<path d="M4 20h4L18.5 9.5a2.8 2.8 0 1 0-4-4L4 16v4M13.5 6.5l4 4"/>',
+      title: "Jot it down",
+      text: "Log hard moments in a few taps, for both you and your child.",
+    },
+    {
+      icon: '<path d="M4 19h16M4 15l4-6 4 2 4-5 4 4"/>',
+      title: "Spot the patterns",
+      text: "See how often, how intense, and what tends to set things off.",
+    },
+    {
+      icon: '<path d="M4 7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2zM16 3v4M8 3v4M4 11h16"/>',
+      title: "See how far they’ve come",
+      text: "Look back day by day on the History calendar.",
+    },
+    {
+      icon: '<path d="M3 12h1M12 3v1M20 12h1M5.6 5.6l.7.7M18.4 5.6l-.7.7M9 16a5 5 0 1 1 6 0 3.5 3.5 0 0 0-1 3 2 2 0 0 1-4 0 3.5 3.5 0 0 0-1-3M9.7 17h4.6"/>',
+      title: "Ideas for next time",
+      text: "Get a gentle suggestion after each log, written privately on your iPhone. Needs Apple Intelligence.",
+    },
+    {
+      icon: '<path d="M5 7a4 4 0 1 0 8 0 4 4 0 1 0-8 0M3 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2M16 3.1a4 4 0 0 1 0 7.8M21 21v-2a4 4 0 0 0-3-3.9"/>',
+      title: "Team up",
+      text: "Share with co-parents, pediatricians, or therapists. You control what they see.",
+    },
+    {
+      icon: '<path d="M5 13a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2zM8 11V7a4 4 0 1 1 8 0v4"/>',
+      title: "Private by design",
+      text: "No sign-up, no ads, and no tracking. Your journal stays on your device and in your iCloud.",
+    },
+  ]}
+>
+  <!-- The line from the app icon: jagged on the left, calm on the right -->
+  <svg slot="band" class="line" viewBox="0 0 1440 320" preserveAspectRatio="none">
+    <path
+      d="M-20 170L30 60L75 285L120 25L170 300L220 40L270 270L320 80L370 235L420 130C450 90 470 300 540 300S700 262 800 266S980 300 1100 296S1300 276 1460 282"
+    ></path>
+  </svg>
+</AppPage>
+
+<style>
+  .line {
+    position: absolute;
+    bottom: 45px;
+    left: 0;
+    width: 100%;
+    height: 320px;
+    fill: none;
+    stroke: #f08a66;
+    stroke-width: 14;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .line path {
+    vector-effect: non-scaling-stroke;
+  }
+  /* Thinner on narrow screens, where the peaks sit closer together */
+  @media (max-width: 820px) {
+    .line {
+      stroke-width: 7;
+    }
+  }
+</style>

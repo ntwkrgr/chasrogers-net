@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-This is a modern, minimalist portfolio template built with Astro and Tailwind CSS v4. It's designed to be easily customizable through a single configuration file while maintaining a clean, professional appearance.
+Chas Rogers's site, `chasrogers.net`: a profile page at `/` and one page per app, such as `/coregulation-journal`. Forked from the [devportfolio](https://github.com/RyanFitzgerald/devportfolio) template (Astro, Tailwind CSS v4).
 
 ## Tech Stack
 
@@ -23,7 +23,7 @@ npm run preview   # Preview production build
 
 ## Architecture
 
-The project follows a component-based architecture with all customization centralized in `src/config.ts`:
+The profile page follows a component-based architecture with its content centralized in `src/config.ts`:
 
 - **Components** (`src/components/`): Individual Astro components for each section (Hero, About, Projects, Experience, Education, Header, Footer)
 - **Main Layout** (`src/pages/index.astro`): Single-page layout that imports all components
@@ -35,6 +35,14 @@ The project follows a component-based architecture with all customization centra
 2. **Conditional Rendering**: Sections automatically hide if their data is removed from the config
 3. **Component Independence**: Each section is a self-contained component that reads from the config
 4. **Accent Color System**: Single `accentColor` in config propagates throughout the site via CSS custom properties
+
+## App pages
+
+- `src/layouts/AppPage.astro` is the shared design. Each app is one file in `src/pages/` that passes its text, colors, and images to the layout; its images are in `src/assets/apps/`.
+- **Add an app:** copy `src/pages/coregulation-journal.astro`, change the values, and add the app to `projects` in `src/config.ts`. Art for the top area goes in the `band` slot and is optional.
+- Icon and price come from the App Store at build time (`src/lib/appStore.ts`). `fallback` holds the saved copies used when that lookup fails.
+- Screenshots are 1320 x 2868 with a status bar and no Dynamic Island, which the layout draws.
+- App pages use scoped CSS and Nunito, not Tailwind.
 
 ## Important Implementation Details
 
@@ -60,5 +68,5 @@ The `src/config.ts` exports a `siteConfig` object with these sections:
 - aboutMe: string
 - skills: string[]
 - projects: array of {name, description, link, skills}
-- experience: array of {company, title, dateRange, bullets}
+- experience: array of {company, title, dateRange, bullets (optional)}
 - education: array of {school, degree, dateRange, achievements}
