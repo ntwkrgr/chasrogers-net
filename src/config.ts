@@ -16,13 +16,15 @@ export const siteConfig: SiteConfig = {
   name: "Chas Rogers",
   title: "Network engineer, baseball broadcaster, and app developer",
   description: "Chas Rogers is a network engineer, baseball broadcaster, and app developer in San Angelo, Texas.",
-  accentColor: "#1d4ed8",
+  accentColor: "#60a5fa",
   social: {
     linkedin: "https://www.linkedin.com/in/chasrogersnet",
     github: "https://github.com/ntwkrgr",
   },
   aboutMe:
-    "By day, I'm a network engineer at Angelo State University, with more than 15 years in K-12 and higher-ed IT. I hold a master's in computer science and a CCNP Wireless. I also broadcast baseball, build tools to analyze it, and make iPhone apps.",
+    `By day... I'm a Network Engineer at Angelo State University with more than 15 years in K-12 & Higher-Ed IT. Focused on AI/ML, wireless networking, security, collaboration, and automation. I hold a Master's in Computer Science, plus a CCNP Wireless and multiple Cisco Specialist Certifications.
+
+By night (or weekend)... I'm a former baseball player and current baseball aficionado. In addition to calling Rams baseball games on FloSports, I build machine learning tools that turn video, ball-flight tracking data, and biomechanical data into insights our coaches can use for player development. On game days, my tools put that same tracking data in front of our fans, enriching the ballpark experience with live pitching, batted-ball, and advanced stats on the video board and broadcast.`,
   skills: ["Wireless Networking", "Security", "Collaboration", "Automation", "AI/ML", "Swift"],
   projects: [
     {

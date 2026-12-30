@@ -57,7 +57,7 @@ The profile page follows a component-based architecture with its content central
 When modifying components:
 1. Components read directly from the imported `siteConfig` object
 2. Use Tailwind utility classes for styling
-3. Maintain the existing monospace font aesthetic
+3. Maintain the existing monospace font aesthetic and dark colors (the profile page has no light mode)
 4. Use Tabler Icons for consistency with existing icons
 
 ## Configuration Structure
@@ -65,7 +65,7 @@ When modifying components:
 The `src/config.ts` exports a `siteConfig` object with these sections:
 - Basic info: name, title, description, accentColor
 - Social links: email, linkedin, twitter, github (all optional)
-- aboutMe: string
+- aboutMe: string (blank lines separate paragraphs)
 - skills: string[]
 - projects: array of {name, description, link, skills}
 - experience: array of {company, title, dateRange, bullets (optional)}
